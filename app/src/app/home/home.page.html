@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ nombre }} · {{ carnet }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="total">
+    <span class="total-etiqueta">Total acumulado</span>
+    <span class="total-monto">Q{{ total | number: '1.2-2' }}</span>
+  </div>
+
+  <div class="filtro">
+    <ion-select
+      label="Filtrar por categoría"
+      labelPlacement="floating"
+      fill="outline"
+      interface="popover"
+      [value]="filtro"
+      (ionChange)="cambiarFiltro($event.detail.value)"
+    >
+      @for (c of categorias; track c) {
+        <ion-select-option [value]="c">{{ c }}</ion-select-option>
+      }
+    </ion-select>
+  </div>
+
+  @if (cargando) {
+    <div class="centro">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Cargando tus gastos...</p>
+    </div>
+  } @else if (gastosMostrados.length === 0) {
+    <div class="centro">
+      <ion-text color="medium">
+        @if (gastos.length === 0) {
+          <p>Aún no tienes gastos registrados.</p>
+        } @else {
+          <p>No hay gastos en la categoría «{{ filtro }}».</p>
+        }
+      </ion-text>
+    </div>
+  } @else {
+    @for (g of gastosMostrados; track g.id) {
+      <ion-card>
+        <ion-card-content class="tarjeta">
+          @if (g.foto_url) {
+            <img [src]="g.foto_url" alt="Recibo" class="miniatura" />
+          }
+          <div class="info">
+            <div class="fila">
+              <strong class="descripcion">{{ g.descripcion }}</strong>
+              <span class="monto">Q{{ g.monto | number: '1.2-2' }}</span>
+            </div>
+            <div class="fecha">{{ g.fecha | date: 'dd/MM/yyyy' }}</div>
+            <div class="acciones">
+              <ion-chip color="primary">{{ g.categoria }}</ion-chip>
+              <ion-button size="small" fill="clear" color="danger" (click)="confirmarEliminar(g)">
+                Eliminar
+              </ion-button>
+            </div>
+            @if (g.nota) {
+              <div class="nota">{{ g.nota }}</div>
+            }
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="irANuevoGasto()">
+      <span class="fab-mas">+</span>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

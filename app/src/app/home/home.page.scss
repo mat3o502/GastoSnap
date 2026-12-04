@@ -1,0 +1,79 @@
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--ion-color-primary-tint);
+  color: #fff;
+}
+
+.total-etiqueta {
+  font-size: 15px;
+}
+
+.total-monto {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.centro {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.tarjeta {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.miniatura {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.descripcion {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.monto {
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.fecha,
+.nota {
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}
+
+.filtro {
+  padding: 12px 16px 0;
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fab-mas {
+  font-size: 32px;
+  line-height: 1;
+}

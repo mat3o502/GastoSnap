@@ -1,0 +1,28 @@
+.contenedor {
+  max-width: 420px;
+  margin: 0 auto;
+  padding-top: 8vh;
+}
+
+.titulo {
+  text-align: center;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  margin-bottom: 4px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--ion-color-medium);
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.error {
+  margin: 4px 16px 8px;
+  font-size: 13px;
+}
+
+.boton {
+  margin-top: 24px;
+}
