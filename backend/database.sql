@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS gastosnap_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE gastosnap_db;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  correo VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS gastos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT NOT NULL,
+  descripcion VARCHAR(50) NOT NULL,
+  monto DECIMAL(10,2) NOT NULL,
+  categoria VARCHAR(30) NOT NULL,
+  fecha DATE NOT NULL,
+  nota VARCHAR(150) NULL,
+  foto_url VARCHAR(255) NULL,
+  creado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_gastos_usuario
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
